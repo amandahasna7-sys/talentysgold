@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talentys Recrutement — Cabinet de Recrutement · Toliara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CSS VARIABLES — Charte Graphique Talentys
+    ============================================================ */
+    :root {
+      --rouge:       #C1121F;
+      --rouge-fonce: #780000;
+      --or:          #D4AF37;
+      --gris-fonce:  #333333;
+      --gris-clair:  #F5F5F5;
+      --blanc:       #FFFFFF;
+
+      --font-titre:  'Playfair Display', serif;
+      --font-corps:  'Poppins', sans-serif;
+      --font-corpo:  'Montserrat', sans-serif;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-corps);
+      font-size: 12pt;
+      color: var(--gris-fonce);
+      background: var(--blanc);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       HEADER / NAV
+    ============================================================ */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--blanc);
+      border-bottom: 2px solid var(--rouge);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      background: var(--rouge);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
+
+    .logo-mark span {
+      font-family: var(--font-titre);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--blanc);
+      letter-spacing: -1px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text strong {
+      font-family: var(--font-corpo);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--rouge);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .logo-text small {
+      font-family: var(--font-corps);
+      font-size: 9pt;
+      color: var(--gris-fonce);
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 36px;
+    }
+
+    nav a {
+      font-family: var(--font-corpo);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gris-fonce);
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+
+    nav a:hover {
+      color: var(--rouge);
+      border-color: var(--or);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      padding-top: 68px;
+      background: var(--blanc);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative vertical stripe */
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: 42%;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--or), transparent);
+      opacity: .4;
+    }
+
+    .hero-content {
+      padding: 80px 5% 80px 8%;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-corpo);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--or);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--or);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-family: var(--font-titre);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      color: var(--rouge);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-family: var(--font-corps);
+      font-size: 12pt;
+      color: var(--gris-fonce);
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: var(--font-corpo);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: var(--rouge);
+      color: var(--blanc);
+      padding: 14px 32px;
+      border: 2px solid var(--rouge);
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--rouge-fonce);
+      border-color: var(--rouge-fonce);
+    }
+
+    .btn-secondary {
+      font-family: var(--font-corpo);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--rouge);
+      padding: 14px 32px;
+      border: 2px solid var(--rouge);
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      background: var(--rouge);
+      color: var(--blanc);
+    }
+
+    .hero-aside {
+      padding: 80px 8% 80px 5%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .hero-badge {
+      background: var(--gris-clair);
+      border-left: 4px solid var(--or);
+      padding: 16px 24px;
+      width: 100%;
+    }
+
+    .hero-badge strong {
+      font-family: var(--font-corpo);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rouge);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .hero-badge span {
+      font-family: var(--font-corps);
+      font-size: 10pt;
+      color: var(--gris-fonce);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .stat-card {
+      background: var(--blanc);
+      border: 1px solid #e8e8e8;
+      border-top: 3px solid var(--rouge);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-family: var(--font-titre);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--rouge);
+      line-height: 1;
+    }
+
+    .stat-card .label {
+      font-family: var(--font-corps);
+      font-size: 9pt;
+      color: var(--gris-fonce);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* Ticker */
+    .ticker-wrap {
+      background: var(--rouge);
+      overflow: hidden;
+      padding: 12px 0;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-flex;
+      gap: 48px;
+      animation: ticker 22s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: var(--font-corpo);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blanc);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ticker-item::before {
+      content: '◆';
+      color: var(--or);
+      font-size: 8px;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SECTIONS — shared layout
+    ============================================================ */
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-header {
+      margin-bottom: 60px;
+    }
+
+    .section-label {
+      font-family: var(--font-corpo);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--or);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--or);
+    }
+
+    .section-header h2 {
+      font-family: var(--font-titre);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      color: var(--gris-fonce);
+      line-height: 1.2;
+    }
+
+    .section-header h2 em {
+      color: var(--rouge);
+      font-style: normal;
+    }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services {
+      background: var(--gris-clair);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--blanc);
+      border: 1px solid #e8e8e8;
+      padding: 32px 28px;
+      position: relative;
+      transition: box-shadow .25s, transform .25s;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--rouge);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,.09);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--rouge);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 20px;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-corpo);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gris-fonce);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 10.5pt;
+      color: var(--gris-fonce);
+    }
+
+    /* ============================================================
+       PROCESSUS
+    ============================================================ */
+    #processus {
+      background: var(--blanc);
+    }
+
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 760px;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid #e8e8e8;
+      align-items: start;
+    }
+
+    .process-step:last-child { border-bottom: none; }
+
+    .step-num {
+      font-family: var(--font-titre);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--rouge);
+      opacity: .25;
+      line-height: 1;
+      padding-top: 4px;
+    }
+
+    .step-body h4 {
+      font-family: var(--font-corpo);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: var(--gris-fonce);
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: 10.5pt;
+      color: var(--gris-fonce);
+    }
+
+    /* ============================================================
+       TARIFS
+    ============================================================ */
+    #tarifs {
+      background: var(--gris-clair);
+    }
+
+    .tarifs-note {
+      font-size: 10.5pt;
+      font-style: italic;
+      color: var(--gris-fonce);
+      margin-bottom: 40px;
+      border-left: 3px solid var(--or);
+      padding-left: 16px;
+    }
+
+    .tarifs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tarif-card {
+      background: var(--blanc);
+      border: 1px solid #e8e8e8;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .tarif-card.featured {
+      border-color: var(--or);
+      box-shadow: 0 0 0 1px var(--or);
+    }
+
+    .tarif-card.featured::before {
+      content: 'LE PLUS DEMANDÉ';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--or);
+      color: var(--blanc);
+      font-family: var(--font-corpo);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 4px 14px;
+      white-space: nowrap;
+    }
+
+    .tarif-num {
+      font-family: var(--font-corpo);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--or);
+      margin-bottom: 8px;
+    }
+
+    .tarif-card h3 {
+      font-family: var(--font-titre);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gris-fonce);
+      margin-bottom: 4px;
+    }
+
+    .tarif-sub {
+      font-family: var(--font-corps);
+      font-size: 9.5pt;
+      color: #777;
+      margin-bottom: 16px;
+    }
+
+    .tarif-desc {
+      font-size: 10pt;
+      color: var(--gris-fonce);
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .tarif-price {
+      font-family: var(--font-titre);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--rouge);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .tarif-price span {
+      font-family: var(--font-corpo);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .tarif-features {
+      margin: 20px 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .tarif-features li {
+      font-size: 10pt;
+      color: var(--gris-fonce);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tarif-features li::before {
+      content: '✓';
+      color: var(--rouge);
+      font-weight: 700;
+      font-size: 11px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact {
+      background: var(--blanc);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--rouge);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      font-family: var(--font-corpo);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gris-fonce);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .contact-item a,
+    .contact-item span {
+      font-size: 10.5pt;
+      color: var(--gris-fonce);
+    }
+
+    .contact-item a:hover { color: var(--rouge); }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-family: var(--font-corpo);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gris-fonce);
+    }
+
+    input, select, textarea {
+      font-family: var(--font-corps);
+      font-size: 11pt;
+      color: var(--gris-fonce);
+      background: var(--gris-clair);
+      border: 1px solid #ddd;
+      border-bottom: 2px solid #ddd;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-bottom-color: var(--rouge);
+    }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      margin-top: 8px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--gris-fonce);
+      color: var(--blanc);
+      padding: 48px 8%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 40px;
+    }
+
+    .footer-brand strong {
+      font-family: var(--font-corpo);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--or);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .footer-brand p {
+      font-size: 9.5pt;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-links a {
+      font-family: var(--font-corpo);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #aaa;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--or); }
+
+    .footer-bottom {
+      background: #1a1a1a;
+      padding: 16px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-size: 9pt;
+      color: #666;
+      font-style: italic;
+    }
+
+    .or-line {
+      width: 48px;
+      height: 2px;
+      background: var(--or);
+      display: inline-block;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-aside { display: none; }
+      .services-grid,
+      .tarifs-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+      footer { grid-template-columns: 1fr; }
+      .footer-links { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-mark"><span>T</span></div>
+      <div class="logo-text">
+        <strong>Talentys</strong>
+        <small>Recrutement · Toliara 601</small>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#processus">Méthode</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
+        <li><a href="#contact">Nous contacter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Cabinet de Recrutement — Toliara 601</div>
+      <h1>Trouver le bon profil, c'est notre métier.</h1>
+      <p>Talentys accompagne les entreprises de Toliara et de Madagascar dans leurs recrutements, du profil d'exécution au cadre dirigeant. Sourcing, sélection et présentation des meilleurs candidats — rapidement, sérieusement.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Déposer un besoin</a>
+        <a href="#services" class="btn-secondary">Nos services</a>
+      </div>
+    </div>
+    <div class="hero-aside">
+      <div class="hero-badge">
+        <strong>Cabinet basé à Toliara</strong>
+        <span>Madagascar · Tous secteurs d'activité</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="num">100%</div>
+          <div class="label">En ligne &amp; réactif</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">3</div>
+          <div class="label">Profils présentés par poste</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">72h</div>
+          <div class="label">Délai de réponse moyen</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">∞</div>
+          <div class="label">Secteurs couverts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-inner">
+      <span class="ticker-item">Sourcing de candidats</span>
+      <span class="ticker-item">Tri &amp; Préqualification</span>
+      <span class="ticker-item">Entretiens vidéo &amp; audio</span>
+      <span class="ticker-item">Toliara · Madagascar</span>
+      <span class="ticker-item">Présentation des meilleurs profils</span>
+      <span class="ticker-item">Suivi jusqu'à la validation</span>
+      <span class="ticker-item">Tous secteurs d'activité</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Sourcing de candidats</span>
+      <span class="ticker-item">Tri &amp; Préqualification</span>
+      <span class="ticker-item">Entretiens vidéo &amp; audio</span>
+      <span class="ticker-item">Toliara · Madagascar</span>
+      <span class="ticker-item">Présentation des meilleurs profils</span>
+      <span class="ticker-item">Suivi jusqu'à la validation</span>
+      <span class="ticker-item">Tous secteurs d'activité</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SERVICES
+  ============================================================ -->
+  <section id="services">
+    <div class="section-header">
+      <div class="section-label">Ce que nous faisons</div>
+      <h2>Un recrutement de <em>bout en bout.</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Analyse du besoin</h3>
+        <p>Compréhension approfondie de votre entreprise, du poste, des compétences requises et de votre culture d'équipe avant tout sourcing.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <h3>Sourcing &amp; Diffusion</h3>
+        <p>Publication sur les plateformes en ligne, activation du réseau local et recherche active des profils correspondant à vos critères.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Tri &amp; Préqualification</h3>
+        <p>Réception, analyse et tri rigoureux de toutes les candidatures pour ne retenir que les profils réellement pertinents pour votre poste.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎤</div>
+        <h3>Entretiens &amp; Évaluation</h3>
+        <p>Entretiens téléphoniques, audio ou vidéo et évaluation des compétences, motivations et adéquation culturelle de chaque candidat.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⭐</div>
+        <h3>Présentation des profils</h3>
+        <p>Sélection et présentation des 2 à 3 meilleurs candidats avec fiches détaillées et avis argumenté pour vous aider à décider.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✅</div>
+        <h3>Suivi jusqu'à la validation</h3>
+        <p>Accompagnement de A à Z : coordination des entretiens finaux, retours candidats et suivi jusqu'à la signature du contrat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESSUS
+  ============================================================ -->
+  <section id="processus">
+    <div class="section-header">
+      <div class="section-label">Notre méthode</div>
+      <h2>Simple, rapide, <em>efficace.</em></h2>
+    </div>
+    <div class="process-list">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h4>Vous nous contactez</h4>
+          <p>Décrivez votre besoin via le formulaire ou par téléphone. On répond sous 24h.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h4>On analyse votre besoin</h4>
+          <p>Un échange pour bien cerner le poste, le profil idéal et vos critères prioritaires.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h4>On recrute pour vous</h4>
+          <p>Sourcing, tri, entretiens — Talentys s'occupe de tout pendant que vous gérez votre activité.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h4>Vous choisissez</h4>
+          <p>On vous présente les meilleurs profils sélectionnés. Il ne vous reste qu'à décider.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TARIFS
+  ============================================================ -->
+  <section id="tarifs">
+    <div class="section-header">
+      <div class="section-label">Tarification officielle</div>
+      <h2>Des honoraires <em>transparents.</em></h2>
+    </div>
+    <p class="tarifs-note">Nos honoraires sont à la charge de l'entreprise cliente uniquement. Conformément à la loi malgache, <strong>les candidats ne sont jamais facturés.</strong></p>
+    <div class="tarifs-grid">
+      <div class="tarif-card">
+        <div class="tarif-num">01 —</div>
+        <h3>Profil d'exécution</h3>
+        <div class="tarif-sub">Opérateurs &amp; Techniciens</div>
+        <p class="tarif-desc">Ouvriers qualifiés, agents d'exécution, employés de bureau, assistants, techniciens juniors.</p>
+        <div class="tarif-price">350 000 <span>Ar</span></div>
+        <ul class="tarif-features">
+          <li>Sourcing &amp; diffusion de l'offre</li>
+          <li>Tri et préqualification</li>
+          <li>Entretien de présélection</li>
+          <li>Présentation de 2–3 profils</li>
+          <li>Suivi jusqu'à la validation</li>
+        </ul>
+        <a href="#contact" class="btn-secondary" style="text-align:center;width:100%;">Déposer un besoin</a>
+      </div>
+      <div class="tarif-card featured">
+        <div class="tarif-num">02 —</div>
+        <h3>Profil intermédiaire</h3>
+        <div class="tarif-sub">Superviseurs &amp; Experts</div>
+        <p class="tarif-desc">Responsables d'équipe, chefs de projet, comptables, commerciaux expérimentés, ingénieurs.</p>
+        <div class="tarif-price">500 000 <span>Ar</span></div>
+        <ul class="tarif-features">
+          <li>Sourcing étendu &amp; chasse active</li>
+          <li>Évaluation approfondie</li>
+          <li>Tests de compétences</li>
+          <li>Présentation de 2–3 profils</li>
+          <li>Suivi &amp; coordination entretiens</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="text-align:center;width:100%;">Déposer un besoin</a>
+      </div>
+      <div class="tarif-card">
+        <div class="tarif-num">03 —</div>
+        <h3>Profil cadre</h3>
+        <div class="tarif-sub">Dirigeants &amp; Managers</div>
+        <p class="tarif-desc">Directeurs, managers, responsables de département, profils stratégiques et de haut niveau.</p>
+        <div class="tarif-price">900 000 <span>Ar</span></div>
+        <ul class="tarif-features">
+          <li>Recherche exclusive &amp; réseau</li>
+          <li>Évaluation comportementale</li>
+          <li>Vérification de références</li>
+          <li>Présentation de 2–3 profils</li>
+          <li>Accompagnement à l'intégration</li>
+        </ul>
+        <a href="#contact" class="btn-secondary" style="text-align:center;width:100%;">Déposer un besoin</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="section-header">
+      <div class="section-label">Parlons de votre besoin</div>
+      <h2>Votre prochain recrutement <em>commence ici.</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:talentysrecrutement@gmail.com">talentysrecrutement@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✆</div>
+          <div>
+            <strong>Téléphone / WhatsApp</strong>
+            <a href="https://wa.me/261338946839">+261 33 89 468 39</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">◎</div>
+          <div>
+            <strong>Localisation</strong>
+            <span>Toliara 601 · Madagascar</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Disponibilité</strong>
+            <span>Lun – Sam · 8h à 18h</span>
+          </div>
+        </div>
+      </div>
+      <form>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nom">Nom de l'entreprise</label>
+            <input type="text" id="nom" name="nom" placeholder="Ex : Société XYZ" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-name">Votre nom</label>
+            <input type="text" id="contact-name" name="contact-name" placeholder="Prénom NOM" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="email@entreprise.mg" required />
+          </div>
+          <div class="form-group">
+            <label for="tel">Téléphone</label>
+            <input type="tel" id="tel" name="tel" placeholder="+261 XX XX XXX XX" />
+          </div>
+          <div class="form-group full">
+            <label for="profil">Type de profil recherché</label>
+            <select id="profil" name="profil">
+              <option value="">Sélectionner…</option>
+              <option>Profil d'exécution — 350 000 Ar</option>
+              <option>Profil intermédiaire — 500 000 Ar</option>
+              <option>Profil cadre / dirigeant — 900 000 Ar</option>
+              <option>Je ne sais pas encore</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="message">Décrivez votre besoin</label>
+            <textarea id="message" name="message" placeholder="Poste à pourvoir, compétences recherchées, délais…"></textarea>
+          </div>
+          <div class="form-group full form-submit">
+            <button type="submit" class="btn-primary">Envoyer ma demande →</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-brand">
+      <strong>Talentys Recrutement</strong>
+      <p>
+        Entreprise Individuelle · Propriétaire : Hasna Amanda Judith Raissa<br />
+        Toliara 601, Madagascar · Conseil en recrutement &amp; ressources humaines
+      </p>
+    </div>
+    <nav class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#processus">Méthode</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2025 Talentys Recrutement · Tous droits réservés</p>
+    <p><em>« Professionnelle. Fiable. Premium. Humaine. »</em></p>
+  </div>
+
+</body>
+</html>
